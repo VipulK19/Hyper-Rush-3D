@@ -1,7 +1,24 @@
 import { defineConfig } from 'vite';
-import { viteSingleFile } from 'vite-plugin-singlefile';
+
+function stripCrossOrigin() {
+  return {
+    name: 'strip-crossorigin',
+    transformIndexHtml(html) {
+      return html.replace(/ crossorigin/g, '');
+    },
+  };
+}
 
 export default defineConfig({
   base: './',
-  plugins: [viteSingleFile()],
+  plugins: [stripCrossOrigin()],
+  build: {
+    rollupOptions: {
+      output: {
+        entryFileNames: 'assets/game.js',
+        chunkFileNames: 'assets/[name].js',
+        assetFileNames: 'assets/[name][extname]',
+      },
+    },
+  },
 });
