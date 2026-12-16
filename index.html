@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HYPER RUSH 3D — Neon Sky Parkour</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- Screen Flash Overlay -->
+  <div id="screen-flash"></div>
+
+  <!-- Floating Hype Callouts -->
+  <div id="callout-layer"></div>
+
+  <!-- IN-GAME HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-left">
+        <div class="score-box">
+          <div class="score-label">SCORE</div>
+          <div id="hud-score" class="score-value">0</div>
+          <div class="sub-stats">
+            <span id="hud-distance">0m</span>
+            <span class="dot">•</span>
+            <span>BEST <span id="hud-best">0</span></span>
+          </div>
+        </div>
+        <div id="combo-pill" class="combo-pill hidden">
+          <span id="combo-text">x1</span>
+          <div class="combo-bar-bg">
+            <div id="combo-bar-fill" class="combo-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="fever-wrap">
+          <div class="fever-label" id="fever-label">OVERDRIVE</div>
+          <div class="fever-bar-bg">
+            <div id="fever-bar-fill" class="fever-bar-fill"></div>
+          </div>
+        </div>
+        <div id="dash-indicator" class="dash-pill ready">
+          <span>⚡ DASH READY [SHIFT]</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="aura-pill">
+          <span class="aura-icon">✦</span>
+          <span id="hud-aura">0</span>
+        </div>
+        <button id="btn-mute" class="icon-btn" title="Toggle Sound">🔊</button>
+        <button id="btn-pause" class="icon-btn" title="Pause">⏸</button>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="controls-hint">
+        <span><kbd>A</kbd>/<kbd>D</kbd> or <kbd>←</kbd>/<kbd>→</kbd> Steer</span>
+        <span><kbd>SPACE</kbd> Jump / Double Jump</span>
+        <span><kbd>S</kbd>/<kbd>↓</kbd> Fast Slam</span>
+        <span><kbd>SHIFT</kbd> Hyper Dash</span>
+      </div>
+      <!-- Mobile Touch Buttons -->
+      <div class="touch-controls">
+        <button id="touch-left" class="touch-btn">◀</button>
+        <button id="touch-slam" class="touch-btn">⬇</button>
+        <button id="touch-dash" class="touch-btn accent">⚡</button>
+        <button id="touch-jump" class="touch-btn primary">▲</button>
+        <button id="touch-right" class="touch-btn">▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN MENU -->
+  <div id="menu-screen" class="overlay-screen">
+    <div class="menu-card">
+      <div class="badge-row">
+        <span class="neon-badge">⚡ 60FPS 3D ARCADE</span>
+        <span class="aura-bank">✦ <span id="menu-aura-bank">0</span> AURA</span>
+      </div>
+
+      <h1 class="game-title">
+        HYPER<span class="accent-text">RUSH</span><span class="dim-3d">3D</span>
+      </h1>
+      <p class="tagline">DODGE. YEET. OVERDRIVE. NO BRAKES.</p>
+
+      <div class="best-banner">
+        🏆 HIGH SCORE: <strong id="menu-best-score">0</strong>
+      </div>
+
+      <!-- Skin Selector -->
+      <div class="skin-selector">
+        <button id="skin-prev" class="skin-nav">◀</button>
+        <div class="skin-info">
+          <div id="skin-name" class="skin-name">NEON BOT</div>
+          <div id="skin-status" class="skin-status equipped">EQUIPPED</div>
+        </div>
+        <button id="skin-next" class="skin-nav">▶</button>
+      </div>
+      <button id="skin-action-btn" class="skin-action-btn hidden">UNLOCK (50 ✦)</button>
+
+      <button id="btn-play" class="cta-btn">
+        <span>DROP IN</span>
+        <small>SPACE / CLICK</small>
+      </button>
+
+      <div class="menu-footer">
+        <button id="btn-howto" class="ghost-btn">❓ HOW TO PLAY</button>
+        <button id="btn-menu-mute" class="ghost-btn">🔊 SOUND: ON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW TO PLAY MODAL -->
+  <div id="howto-screen" class="overlay-screen hidden">
+    <div class="menu-card howto-card">
+      <h2 class="modal-title">HOW TO PLAY</h2>
+
+      <div class="howto-section">
+        <div class="howto-heading">CONTROLS</div>
+        <div class="howto-grid">
+          <div class="howto-row"><span><kbd>A</kbd>/<kbd>D</kbd> or <kbd>←</kbd>/<kbd>→</kbd></span><span>Steer Left / Right</span></div>
+          <div class="howto-row"><span><kbd>SPACE</kbd> / <kbd>W</kbd> / <kbd>↑</kbd></span><span>Jump &amp; Double Jump</span></div>
+          <div class="howto-row"><span><kbd>S</kbd> / <kbd>↓</kbd></span><span>Fast Slam / Slide Under Gates</span></div>
+          <div class="howto-row"><span><kbd>SHIFT</kbd> / <kbd>E</kbd></span><span>Hyper Dash (Invulnerable Burst)</span></div>
+        </div>
+      </div>
+
+      <div class="howto-section">
+        <div class="howto-heading">PRO TIPS</div>
+        <ul class="howto-tips">
+          <li><strong>✦ Aura Orbs</strong> boost your score &amp; unlock new 3D skins.</li>
+          <li><strong>🔥 Clutch Near-Miss</strong>: Skim close past obstacles for <code>+150</code> &amp; combo!</li>
+          <li><strong>🚀 Yeet Pads &amp; Rings</strong>: Launch into sky orb arcs &amp; speed boosts.</li>
+          <li><strong>⚡ Overdrive</strong>: Fill the top bar to magnetize orbs &amp; smash obstacles!</li>
+        </ul>
+      </div>
+
+      <button id="btn-howto-close" class="cta-btn">GOT IT</button>
+    </div>
+  </div>
+
+  <!-- PAUSE SCREEN -->
+  <div id="pause-screen" class="overlay-screen hidden">
+    <div class="menu-card compact">
+      <h2 class="modal-title">PAUSED</h2>
+      <button id="btn-resume" class="cta-btn">RESUME</button>
+      <button id="btn-quit" class="ghost-btn">BACK TO MENU</button>
+    </div>
+  </div>
+
+  <!-- GAME OVER SCREEN -->
+  <div id="gameover-screen" class="overlay-screen hidden">
+    <div class="menu-card">
+      <div id="new-record-badge" class="record-badge hidden">🔥 NEW HIGH SCORE! 🔥</div>
+      <h2 class="modal-title crash-title">WIPEOUT!</h2>
+
+      <div class="stats-grid">
+        <div class="stat-tile">
+          <div class="stat-label">SCORE</div>
+          <div id="go-score" class="stat-val">0</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">DISTANCE</div>
+          <div id="go-distance" class="stat-val">0m</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">MAX COMBO</div>
+          <div id="go-combo" class="stat-val">x1</div>
+        </div>
+        <div class="stat-tile highlight">
+          <div class="stat-label">AURA EARNED</div>
+          <div id="go-aura" class="stat-val">+0 ✦</div>
+        </div>
+      </div>
+
+      <button id="btn-restart" class="cta-btn">
+        <span>RUN IT BACK</span>
+        <small>SPACE / R</small>
+      </button>
+      <button id="btn-go-menu" class="ghost-btn">SKINS & MENU</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
