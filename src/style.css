@@ -366,9 +366,46 @@ kbd {
   border-color: var(--neon-pink);
 }
 
-@media (hover: none) and (pointer: coarse) {
+@media (max-width: 640px), (hover: none) and (pointer: coarse) {
   .controls-hint { display: none; }
   .touch-controls { display: flex; }
+}
+
+@media (max-width: 640px) {
+  #hud {
+    padding: 10px 12px;
+  }
+  .hud-top {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hud-left {
+    order: 1;
+  }
+  .hud-right {
+    order: 2;
+    margin-left: auto;
+  }
+  .hud-center {
+    order: 3;
+    width: 100%;
+    min-width: 0;
+  }
+  .score-box {
+    padding: 7px 12px;
+    border-radius: 12px;
+  }
+  .sub-stats {
+    font-size: 0.7rem;
+  }
+  .aura-pill {
+    padding: 6px 10px;
+    font-size: 0.9rem;
+  }
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
 }
 
 /* OVERLAY SCREENS */
@@ -383,7 +420,7 @@ kbd {
 }
 
 .menu-card {
-  width: min(460px, 94vw);
+  width: min(460px, 100%);
   background: rgba(12, 14, 36, 0.84);
   backdrop-filter: blur(18px);
   border: 1.5px solid rgba(255, 255, 255, 0.18);
